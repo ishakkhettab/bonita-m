@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Meriem</title>
+<meta name="theme-color" content="#2f1d1a">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="For Meriem">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a2a26'/%3E%3Cstop offset='1' stop-color='%23c47e52'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='44' r='13' fill='%23ffd8a8'/%3E%3Cpath d='M10 46c3-6 10-7 14-4c2-6 12-8 16-2c5-3 13 0 14 6z' fill='%23fff1e2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234a2a26'/%3E%3Ccircle cx='32' cy='44' r='13' fill='%23ffd8a8'/%3E%3Cpath d='M10 46c3-6 10-7 14-4c2-6 12-8 16-2c5-3 13 0 14 6z' fill='%23fff1e2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-font rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap">
+</noscript>
+<script>document.documentElement.className = 'js';</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #fff1e2;
+  --ink-soft: rgba(255, 241, 226, .72);
+  --honey: 255, 200, 140;
+  --blush: 255, 196, 184;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --gutter: clamp(28px, 8vw, 72px);
+  --ease: cubic-bezier(.22, .61, .24, 1);
+  --serif: Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --p: 0;
+  color-scheme: dark;
+}
+
+html {
+  background: #2f1d1a;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font: 300 1rem/1.4 var(--serif);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One still screen when JS is on. */
+.js, .js body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.js body { position: fixed; inset: 0; width: 100%; }
+
+/* ---------- The soft room: cocoa dusk, honey glow, warm fog ---------- */
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #2f1d1a 0%, #472a26 32%, #6f3f35 62%, #a6633f 86%, #c98352 100%);
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  bottom: -38vmax;
+  width: 120vmax;
+  height: 76vmax;
+  margin-left: -60vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 160, .62), rgba(255, 178, 118, .28) 45%, rgba(255, 160, 110, 0) 100%);
+  opacity: calc(.62 + var(--p) * .38);
+  transform: translateY(calc(var(--p) * -5vmax)) scale(calc(1 + var(--p) * .08));
+  transition: opacity 4s var(--ease), transform 6s var(--ease);
+  animation: breathe 11s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+
+.cloud {
+  position: absolute;
+  left: -30vmax;
+  width: 110vmax;
+  height: 34vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--c), var(--a)), rgba(var(--c), 0));
+  will-change: transform;
+  animation: drift var(--t) ease-in-out infinite alternate;
+}
+.cloud.c1 { --c: var(--blush); --a: .2;  --t: 74s;  top: 6%;  }
+.cloud.c2 { --c: var(--honey); --a: .16; --t: 96s;  top: 30%; left: -50vmax; animation-delay: -30s; }
+.cloud.c3 { --c: var(--blush); --a: .18; --t: 82s;  top: 58%; animation-delay: -12s; }
+.cloud.c4 { --c: 255, 232, 210; --a: .14; --t: 120s; top: 76%; left: -60vmax; height: 40vmax; animation-delay: -60s; }
+@keyframes drift { from { transform: translateX(-8vmax); } to { transform: translateX(22vmax); } }
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 90% at 50% 45%, rgba(47, 29, 26, 0) 40%, rgba(31, 18, 16, .55) 100%);
+}
+
+.motes { position: absolute; inset: 0; }
+.mote {
+  position: absolute;
+  bottom: -4vh;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 228, 180, .95), rgba(255, 210, 150, 0));
+  opacity: 0;
+  animation: rise var(--t) linear infinite;
+  animation-delay: var(--dl);
+}
+@keyframes rise {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  12%  { opacity: var(--o); }
+  50%  { transform: translate(var(--x), -55vh); }
+  85%  { opacity: var(--o); }
+  100% { opacity: 0; transform: translate(0, -108vh); }
+}
+
+/* ---------- Tap layer ---------- */
+.tap { display: none; }
+.js .tap {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tap:focus { outline: none; }
+.tap:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 241, 226, .22); }
+.is-end .tap { cursor: default; }
+
+.bloom {
+  position: fixed;
+  z-index: 4;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 222, 176, .2), rgba(255, 222, 176, 0));
+  pointer-events: none;
+  animation: bloom 1.3s var(--ease) forwards;
+}
+@keyframes bloom { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1.3); } }
+
+/* ---------- Letter ---------- */
+.stage {
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--safe-t) + 64px) calc(var(--safe-r) + var(--gutter)) calc(var(--safe-b) + 64px) calc(var(--safe-l) + var(--gutter));
+}
+.js .stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: calc(var(--safe-t) + 72px);
+  padding-bottom: calc(var(--safe-b) + 84px);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.letter {
+  width: 100%;
+  max-width: 17.5em;
+  margin: 0 auto;
+  font-size: clamp(1.6rem, 1.05rem + 1.7vw + .5vh, 2.45rem);
+  line-height: 1.34;
+  letter-spacing: -.005em;
+  text-shadow: 0 1px 18px rgba(47, 25, 20, .35);
+}
+.js .letter { display: grid; }
+
+.stanza { width: fit-content; max-width: 100%; margin: 0 auto 2.2em; }
+.js .stanza {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.js .stanza.cur { visibility: visible; opacity: 1; }
+.js .stanza.out {
+  visibility: visible;
+  opacity: 0;
+  transform: translateY(-.25em) scale(.99);
+  filter: blur(4px);
+  transition: opacity .7s var(--ease), transform 1s var(--ease), filter .7s var(--ease);
+}
+
+.l { margin: 0; text-wrap: balance; }
+.l + .l { margin-top: .32em; }
+em { font-style: italic; font-weight: 300; color: #ffe2bf; }
+
+.w { display: inline-block; }
+.js .w {
+  opacity: 0;
+  transform: translateY(.28em);
+  filter: blur(6px);
+  transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js .cur .w { opacity: 1; transform: none; filter: blur(0); }
+.js .done .w { transition: none; }
+
+/* Landing */
+.stanza--end { text-align: center; }
+.last {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(2.3rem, min(1rem + 7vw, 11.5vh), 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -.012em;
+  color: #fff4e6;
+  text-wrap: balance;
+}
+.sig {
+  margin: 1.5em auto 0;
+  font-style: italic;
+  font-size: .78em;
+  letter-spacing: .02em;
+  color: var(--ink-soft);
+}
+.sig::before {
+  content: "";
+  display: block;
+  width: 2.6em;
+  height: 1px;
+  margin: 0 auto .9em;
+  background: linear-gradient(90deg, rgba(255, 226, 191, 0), rgba(255, 226, 191, .7), rgba(255, 226, 191, 0));
+}
+.js .sig, .js .sig::before { opacity: 0; transition: opacity 2.2s var(--ease) 2.4s; }
+.js .cur .sig, .js .cur .sig::before { opacity: 1; }
+.js .done .sig, .js .done .sig::before { transition: none; }
+
+/* ---------- Quiet UI ---------- */
+.hint { display: none; }
+.js .hint {
+  display: block;
+  position: fixed;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-b) + 26px);
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: .04em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 1.6s var(--ease);
+  pointer-events: none;
+}
+.js .hint.on { opacity: 1; }
+.is-end .hint { opacity: 0 !important; visibility: hidden; }
+.hint > span { display: inline-block; opacity: .62; animation: hint 5s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { opacity: .55; } 50% { opacity: .8; } }
+.hint-click { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hint-touch { display: none; }
+  .hint-click { display: inline; }
+}
+
+.sound { display: none; }
+.js .sound {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  z-index: 7;
+  top: calc(var(--safe-t) + 10px);
+  right: calc(var(--safe-r) + 10px);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 2.4s ease;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ready .sound { opacity: .5; }
+.ready .sound:hover, .ready .sound:focus-visible, .ready .sound[aria-pressed="true"] { opacity: .85; transition-duration: .4s; }
+.sound:focus { outline: none; }
+.sound:focus-visible { box-shadow: 0 0 0 1.5px rgba(255, 241, 226, .55); }
+.sound svg { width: 22px; height: 22px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.sound .on-only, .sound .off-only { transition: opacity .5s ease; }
+.sound .on-only { opacity: 0; }
+.sound[aria-pressed="true"] .on-only { opacity: 1; }
+.sound[aria-pressed="true"] .off-only { opacity: 0; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .cloud, .hint > span { animation: none; }
+  .glow { transition: opacity 1s ease; transform: none; }
+  .motes, .bloom { display: none; }
+  .js .w { transform: none; filter: none; transition: opacity .35s ease; transition-delay: 0s; }
+  .js .stanza.out { transform: none; filter: none; transition: opacity .3s ease; }
+  .js .sig, .js .sig::before { transition: opacity .5s ease .2s; }
+}
+
+@media (prefers-contrast: more) {
+  .hint > span { animation: none; opacity: 1; }
+  .ready .sound, .sig { opacity: 1; color: var(--ink); }
+  .veil { background: rgba(31, 18, 16, .45); }
+}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="glow"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+  <div class="motes"></div>
+  <div class="veil"></div>
+</div>
+
+<button class="tap" type="button" aria-label="Show the next line" aria-controls="letter"></button>
+
+<main class="stage">
+  <article class="letter" id="letter">
+    <section class="stanza">
+      <p class="l">Meriem,</p>
+      <p class="l">I know you’re tired tonight, and a little grumpy.</p>
+      <p class="l">That’s okay. Really.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">You don’t have to be okay right now.</p>
+      <p class="l">You don’t have to explain anything.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">Just let your shoulders drop for a second.</p>
+      <p class="l">Breathe out slowly.</p>
+      <p class="l">I’ve got you.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">And for the record, <em>mi bonita</em>,</p>
+      <p class="l">even sleepy, even frowning,</p>
+      <p class="l">you’re the prettiest thing I know.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">I’m right here.</p>
+      <p class="l">Thinking of you, wishing I could pull the blanket up to your chin.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">Honestly, I’m a little jealous of your pillow.</p>
+      <p class="l">It gets you every night, and it doesn’t even say thank you.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">And if sleep won’t come,</p>
+      <p class="l"><em>tu papi</em> will stay up with you,</p>
+      <p class="l">talking nonsense until your eyes get heavy.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">Tomorrow will feel softer.</p>
+      <p class="l">Tonight, you only have to rest.</p>
+    </section>
+    <section class="stanza">
+      <p class="l">Close your eyes, <em>bonita</em>.</p>
+      <p class="l">I’m yours, tonight and every sleepy night after.</p>
+    </section>
+    <section class="stanza stanza--end">
+      <p class="last">Rest now, my love.</p>
+      <p class="sig">tu papi, Ishak</p>
+    </section>
+  </article>
+</main>
+
+<p class="hint" aria-hidden="true"><span><span class="hint-touch">tap to continue</span><span class="hint-click">click to continue</span></span></p>
+<button class="sound" type="button" aria-pressed="false" aria-label="Soft music" title="Soft music">
+  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+    <path class="on-only" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/>
+    <path class="off-only" d="M16 10l4 4M20 10l-4 4"/>
+  </svg>
+</button>
+<p class="sr-only" id="sr" aria-live="polite"></p>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let calm = motion.matches;
+
+  const tap = $('.tap');
+  const hint = $('.hint');
+  const soundBtn = $('.sound');
+  const sr = $('#sr');
+  const stanzas = $$('.stanza');
+  const END = stanzas.length - 1;
+
+  /* ---------- Words: wrap each one, stagger across the whole stanza ---------- */
+  const STAGGER = 85, LINE_GAP = 260;
+  const spans = stanzas.map(st => {
+    let t = 0;
+    for (const line of $$('.l, .last', st)) {
+      (function walk(node) {
+        for (const n of Array.from(node.childNodes)) {
+          if (n.nodeType === 1) { walk(n); continue; }
+          if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+          const frag = document.createDocumentFragment();
+          for (const part of n.textContent.split(/(\s+)/)) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            w.textContent = part;
+            w.dataset.d = t;
+            t += STAGGER;
+            frag.appendChild(w);
+          }
+          n.replaceWith(frag);
+        }
+      })(line);
+      t += LINE_GAP;
+    }
+    return $$('.w', st);
+  });
+
+  const applyDelays = () => {
+    spans.forEach(list => list.forEach(w => {
+      w.style.setProperty('--d', (calm ? 0 : Number(w.dataset.d)) + 'ms');
+    }));
+  };
+  applyDelays();
+
+  /* How long until the words of stanza s have fully settled. */
+  const settleFor = s => {
+    if (calm) return 380;
+    const list = spans[s];
+    const lastD = list.length ? Number(list[list.length - 1].dataset.d) : 0;
+    return lastD + 1300 + (s === END ? 3000 : 0);
+  };
+  const OUT = () => calm ? 320 : 720;
+  const GAP = () => calm ? 80 : 200;
+
+  /* ---------- Motes: a few slow specks of warm light ---------- */
+  (() => {
+    const box = $('.motes');
+    const n = innerWidth < 600 ? 9 : 14;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement('i');
+      m.className = 'mote';
+      const t = 28 + Math.random() * 26;
+      m.style.cssText =
+        `left:${(Math.random() * 100).toFixed(1)}%;` +
+        `--s:${(3 + Math.random() * 5).toFixed(1)}px;` +
+        `--t:${t.toFixed(1)}s;` +
+        `--dl:${(-Math.random() * t).toFixed(1)}s;` +
+        `--x:${((Math.random() - .5) * 14).toFixed(1)}vw;` +
+        `--o:${(.25 + Math.random() * .45).toFixed(2)}`;
+      box.appendChild(m);
+    }
+  })();
+
+  /* ---------- Sound (Web Audio, only after a real gesture) ---------- */
+  const Sound = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    let ctx = null, out, verb, bus, voices = [], on = false;
+    let noteTimer = 0, chordTimer = 0, sleepTimer = 0, chord = 0, step = 0;
+
+    // Fmaj9 → B♭maj7 → Dm9 → Cadd9, slow and open.
+    const CHORDS = [
+      [87.31, 130.81, 220.00, 329.63, 392.00],
+      [116.54, 174.61, 220.00, 293.66, 349.23],
+      [73.42, 146.83, 220.00, 261.63, 329.63],
+      [65.41, 130.81, 196.00, 293.66, 329.63]
+    ];
+    // A sparse lullaby line in F major pentatonic; 0 is a rest.
+    const LINE = [523.25, 0, 440, 392, 0, 440, 0, 0, 349.23, 392, 0, 440, 523.25, 0, 0,
+                  587.33, 0, 523.25, 440, 0, 0, 392, 0, 349.23, 0, 0];
+
+    function build() {
+      ctx = new AC();
+      out = ctx.createGain();
+      out.gain.value = .0001;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -22;
+      comp.knee.value = 20;
+      comp.ratio.value = 3;
+      out.connect(comp);
+      comp.connect(ctx.destination);
+
+      verb = ctx.createConvolver();
+      const len = Math.floor(ctx.sampleRate * 4);
+      const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const d = ir.getChannelData(c);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          lp += ((Math.random() * 2 - 1) - lp) * .35;   // a darker, warmer tail
+          d[i] = lp * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      verb.buffer = ir;
+      const wet = ctx.createGain();
+      wet.gain.value = .75;
+      verb.connect(wet);
+      wet.connect(out);
+
+      const pad = ctx.createGain();
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 620;
+      lp.Q.value = .4;
+      pad.connect(lp);
+      lp.connect(out);
+      lp.connect(verb);
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = .04;
+      const depth = ctx.createGain();
+      depth.gain.value = 220;
+      lfo.connect(depth);
+      depth.connect(lp.frequency);
+      lfo.start();
+
+      voices = CHORDS[0].map((f, i) => {
+        const v = ctx.createGain();
+        v.gain.value = i ? .016 : .022;
+        v.connect(pad);
+        const oscs = [-5, 5].map(cents => {
+          const o = ctx.createOscillator();
+          o.type = i ? 'triangle' : 'sine';
+          o.frequency.value = f;
+          o.detune.value = cents;
+          o.connect(v);
+          o.start();
+          return o;
+        });
+        const sw = ctx.createOscillator();
+        sw.frequency.value = .03 + i * .011;
+        const sd = ctx.createGain();
+        sd.gain.value = .008;
+        sw.connect(sd);
+        sd.connect(v.gain);
+        sw.start();
+        return oscs;
+      });
+
+      bus = ctx.createGain();
+      bus.gain.value = .9;
+      bus.connect(out);
+      bus.connect(verb);
+    }
+
+    function note(f, vel, delay = 0) {
+      const t = ctx.currentTime + .03 + delay;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(.0001, t);
+      env.gain.exponentialRampToValueAtTime(.05 * vel, t + .06);
+      env.gain.exponentialRampToValueAtTime(.0001, t + 3.6);
+      const tone = ctx.createBiquadFilter();
+      tone.type = 'lowpass';
+      tone.frequency.value = 2200;
+      env.connect(tone);
+      tone.connect(bus);
+      for (const [m, a] of [[1, 1], [2, .16], [3, .04]]) {
+        const o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f * m;
+        const ga = ctx.createGain();
+        ga.gain.value = a;
+        o.connect(ga);
+        ga.connect(env);
+        o.start(t);
+        o.stop(t + 3.8);
+      }
+    }
+
+    function nextChord() {
+      clearTimeout(chordTimer);
+      chordTimer = setTimeout(() => {
+        if (!on) return;
+        chord = (chord + 1) % CHORDS.length;
+        const t = ctx.currentTime;
+        CHORDS[chord].forEach((f, i) => voices[i].forEach(o => o.frequency.setTargetAtTime(f, t, 2.2)));
+        nextChord();
+      }, 15000);
+    }
+
+    function melody() {
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        if (!on) return;
+        const f = LINE[step++ % LINE.length];
+        if (f) note(f, .32 + Math.random() * .18);
+        melody();
+      }, 1500 + Math.random() * 900);
+    }
+
+    function ramp(to, sec) {
+      const t = ctx.currentTime;
+      out.gain.cancelScheduledValues(t);
+      out.gain.setValueAtTime(Math.max(out.gain.value, .0001), t);
+      out.gain.exponentialRampToValueAtTime(Math.max(to, .0001), t + sec);
+    }
+
+    const live = () => on && ctx && ctx.state === 'running';
+
+    return {
+      toggle() {
+        try {
+          if (!ctx) build();
+          on = !on;
+          clearTimeout(sleepTimer);
+          if (on) {
+            try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+            const p = ctx.resume();
+            if (p && p.catch) p.catch(() => {});
+            ramp(.55, 4.5);
+            melody();
+            nextChord();
+          } else {
+            ramp(.0001, .9);
+            clearTimeout(noteTimer);
+            clearTimeout(chordTimer);
+            sleepTimer = setTimeout(() => { try { ctx.suspend(); } catch (e) {} }, 1100);
+          }
+        } catch (e) {
+          on = false;
+        }
+        return on;
+      },
+      chime(s) {
+        if (!live()) return;
+        try { note([698.46, 587.33, 523.25, 659.25][s % 4], .26, .1); } catch (e) {}
+      },
+      finale() {
+        if (!live()) return;
+        try { [349.23, 440, 523.25, 698.46].forEach((f, k) => note(f, .36 - k * .04, .6 + k * .55)); } catch (e) {}
+      },
+      sleep() {
+        if (!on || !ctx) return;
+        clearTimeout(noteTimer);
+        clearTimeout(chordTimer);
+        try { ctx.suspend(); } catch (e) {}
+      },
+      wake() {
+        if (!on || !ctx || ctx.state === 'running') return;
+        try {
+          const p = ctx.resume();
+          if (p && p.catch) p.catch(() => {});
+          melody();
+          nextChord();
+        } catch (e) {}
+      }
+    };
+  })();
+
+  /* ---------- Letter ---------- */
+  let at = -1;
+  let enterAt = Infinity;   // when the current stanza starts appearing
+  let doneAt = Infinity;    // when its words have settled
+  let guardUntil = 0;       // one tap can never do two things
+  let timers = [];
+  const later = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
+
+  function say(st) {
+    sr.textContent = $$('p', st).map(p => p.textContent.trim()).join(' ').replace(/\s+/g, ' ');
+  }
+
+  function leave(s) {
+    const st = stanzas[s];
+    st.classList.remove('cur', 'done');
+    st.classList.add('out');
+    setTimeout(() => {
+      if (!st.classList.contains('cur')) st.classList.remove('out');
+    }, OUT() + 100);
+  }
+
+  function go(s) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    const from = at;
+    at = s;
+    const wait = from < 0 ? 0 : OUT() + GAP();
+    if (from >= 0) leave(from);
+    const now = performance.now();
+    enterAt = now + wait;
+    doneAt = enterAt + settleFor(s);
+    root.style.setProperty('--p', (s / END).toFixed(3));
+    if (s === END) {
+      root.classList.add('is-end');
+      tap.setAttribute('aria-disabled', 'true');
+      hideHint();
+    }
+    later(wait, () => {
+      const st = stanzas[s];
+      st.classList.remove('out', 'done');
+      void st.offsetWidth;
+      st.classList.add('cur');
+      say(st);
+      if (Sound) { if (s === END) Sound.finale(); else if (s > 0) Sound.chime(s); }
+    });
+  }
+
+  function advance() {
+    const now = performance.now();
+    if (now < guardUntil || at < 0 || at >= END) return false;
+    if (now < enterAt) return false;              // still crossing over
+    guardUntil = now + 380;
+    if (now < doneAt) {                            // first tap: finish the words
+      stanzas[at].classList.add('done');
+      doneAt = now;
+      return true;
+    }
+    go(at + 1);                                    // next tap: next stanza
+    return true;
+  }
+
+  /* ---------- Hint ---------- */
+  let hintTimer = 0, idleTimer = 0, tapped = false;
+  const showHint = () => { if (at < END) hint.classList.add('on'); };
+  const hideHint = () => { clearTimeout(hintTimer); clearTimeout(idleTimer); hint.classList.remove('on'); };
+  const idle = () => { clearTimeout(idleTimer); if (at < END) idleTimer = setTimeout(showHint, 15000); };
+  const afterTap = () => { tapped = true; hideHint(); idle(); };
+
+  function bloom(x, y) {
+    if (calm) return;
+    const d = document.createElement('span');
+    d.className = 'bloom';
+    d.style.left = x + 'px';
+    d.style.top = y + 'px';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1400);
+  }
+
+  /* ---------- Input ---------- */
+  tap.addEventListener('click', e => {
+    if (Sound) Sound.wake();
+    if (root.classList.contains('is-end')) return;
+    if (!advance()) return;
+    afterTap();
+    if (e.detail) bloom(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    const k = e.key;
+    const onButton = e.target instanceof Element && e.target.closest('button');
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (!onButton && (k === ' ' || k === 'Enter'))) {
+      e.preventDefault();
+      if (Sound) Sound.wake();
+      if (advance()) afterTap();
+    }
+  });
+
+  if (Sound) {
+    let started = false;
+    const stop = e => e.stopPropagation();
+    soundBtn.addEventListener('pointerdown', stop);
+    soundBtn.addEventListener('touchstart', stop, { passive: true });
+    soundBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      started = true;
+      soundBtn.setAttribute('aria-pressed', String(Sound.toggle()));
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) Sound.sleep(); else Sound.wake();
+    });
+    /* Music eases in on her first real touch, click or key; never before. */
+    const GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
+    const firstGesture = e => {
+      if (started || !e.isTrusted) return;
+      if (e.target instanceof Element && e.target.closest('.sound')) return;
+      started = true;
+      GESTURES.forEach(t => document.removeEventListener(t, firstGesture, true));
+      if (soundBtn.getAttribute('aria-pressed') !== 'true') {
+        soundBtn.setAttribute('aria-pressed', String(Sound.toggle()));
+      }
+    };
+    GESTURES.forEach(t => document.addEventListener(t, firstGesture, { capture: true, passive: true }));
+  } else {
+    soundBtn.remove();
+  }
+
+  const onMotion = e => {
+    calm = e.matches;
+    applyDelays();
+  };
+  if (motion.addEventListener) motion.addEventListener('change', onMotion);
+  else if (motion.addListener) motion.addListener(onMotion);
+
+  /* ---------- Start ---------- */
+  function fontsReady(limit) {
+    const timeout = new Promise(r => setTimeout(r, limit));
+    if (!document.fonts || !document.fonts.load) return timeout;
+    const sheet = l => new Promise(r => {
+      if (l.media === 'all' && l.sheet) return r();
+      l.addEventListener('load', () => setTimeout(r, 0), { once: true });
+      l.addEventListener('error', () => r(), { once: true });
+    });
+    const faces = Promise.all($$('link[data-font]').map(sheet)).then(() => Promise.all([
+      document.fonts.load('300 1em Newsreader'),
+      document.fonts.load('italic 300 1em Newsreader')
+    ])).catch(() => {});
+    return Promise.race([faces, timeout]);
+  }
+
+  const t0 = performance.now();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+  fontsReady(2400).then(() => {
+    setTimeout(() => {
+      go(0);
+      hintTimer = setTimeout(() => { if (!tapped) showHint(); }, settleFor(0) + 1200);
+    }, Math.max(0, (calm ? 200 : 1200) - (performance.now() - t0)));
+  });
+})();
+</script>
+</body>
+</html>
